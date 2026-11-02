@@ -69,7 +69,7 @@
   },
   "103": {
     "default": 0,
-    "name": "Strict Standards",
+    "name": "Fewer Catches",
     "values": {
       "0": {
         "name": "No",
@@ -78,7 +78,7 @@
         "description": "Reduced difficulty for nuns. Nuns win by catching the number of novices in the game (instead of the total number of players).",
         "name": "Yes",
         "nobeginner": true,
-        "tmdisplay": "Strict Standards",
+        "tmdisplay": "Fewer Catches",
       },
     },
   },
