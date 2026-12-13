@@ -374,8 +374,8 @@ export class Game {
           <div class="notr-player-name">${novice.playerName}</div>
           <div class="notr-locations">
             <div title="${_("Start Location")}"><span class="notr-label notr-icon notr-icon-start"></span> ${novice.startLocation}</div>
-            <div title="${_("Key Location")}"><span class="notr-label notr-icon notr-icon-key"></span> ${novice.keyLocation}</div>
-            <div title="${_("Secret Wish Location")}"><span class="notr-label notr-icon notr-icon-wish"></span> ${novice.wishLocation}</div>
+            <div title="${_("Key Location")}"><span class="notr-label notr-icon notr-icon-key"></span> ${novice.keyLocation || "-"}</div>
+            <div title="${_("Secret Wish Location")}"><span class="notr-label notr-icon notr-icon-wish"></span> ${novice.wishLocation || "-"}</div>
           </div>
         </th></tr>
     </thead>
@@ -391,25 +391,27 @@ export class Game {
     Object.values(this.gamedatas.novices).forEach((novice) => {
       const parentEl = this.bga.playerPanels.getElement(novice.playerId);
       const statusText = novice.caught ? _("Caught") : _("On The Run");
-      const key = novice.hasKey ? `<span class="notr-icon notr-icon-circle-yes"></span>` : novice.keyLocation || "-";
-      const wish = novice.hasWish ? `<span class="notr-icon notr-icon-circle-yes"></span>` : novice.wishLocation || "-";
+      const move = novice.move?.actionName ? `${_(novice.move.actionName)} (${this.noiseText(novice.move.noiseAction)} ${_("noise")})` : "-";
       let privateHtml = "";
       if (novice.playerId == this.bga.players.getCurrentPlayerId()) {
-        privateHtml = `<div title="${_("Key Location")}"><span class="notr-label notr-icon notr-icon-key"></span><div id="notr-panel-${novice.playerId}-key">${key}</div></div>
-<div title="${_("Secret Wish Location")}"><span class="notr-label notr-icon notr-icon-wish"></span><div id="notr-panel-${novice.playerId}-wish">${wish}</div></div>
-<div title="${_("Current Location")}"><span class="notr-label notr-icon notr-icon-location"></span><div id="notr-panel-${novice.playerId}-location">${novice.location}</div></div>`;
+        const key = novice.hasKey ? '<span class="notr-icon notr-icon-circle-yes"></span>' : `<span class="notr-icon notr-icon-key"></span> ${novice.keyLocation}`;
+        const wish = novice.hasWish ? '<span class="notr-icon notr-icon-circle-yes"></span>' : `<span class="notr-icon notr-icon-wish"></span> ${novice.wishLocation}`;
+        const start = novice.win ? '<span class="notr-icon notr-icon-circle-yes"></span>' : `<span class="notr-icon notr-icon-start"></span> ${novice.startLocation}`;
+        privateHtml = `<tr><th>${_("Key")}:</th><td id="notr-panel-${novice.playerId}-key">${key}</td></tr>
+<tr><th>${_("Secret Wish")}:</th><td id="notr-panel-${novice.playerId}-wish">${wish}</td></tr>
+<tr><th>${_("Start")}:</th><td id="notr-panel-${novice.playerId}-start">${start}</td></tr>`;
       }
       parentEl.insertAdjacentHTML(
         "beforeend",
-        `<div id="notr-panel-${novice.playerId}" class="notr-panel  notr-panel-novice notr-player-${novice.color}">
-  <div class="notr-portrait"></div>
-  <div id="notr-title-${novice.playerId}" class="notr-title ${novice.caught ? "notr-caught" : ""}">${statusText}</div>
-  <div class="notr-locations">
-    <div title="${_("Move")}"><span class="notr-label notr-icon notr-icon-move"></span><div id="notr-panel-${novice.playerId}-move" class="notr-panel-move">${_(novice.move?.actionName || "-")}</div></div>
-    <div title="${_("Noise")}"><span class="notr-label notr-icon notr-icon-noise"></span><div id="notr-panel-${novice.playerId}-noise" class="notr-panel-noise">${novice.move?.noiseTotal || "-"}</div></div>
-    <div title="${_("Start Location")}"><span class="notr-label notr-icon notr-icon-start"></span><div>${novice.startLocation}</div></div>
-    ${privateHtml}
+        `<div id="notr-panel-${novice.playerId}" class="notr-panel notr-panel-novice notr-player-${novice.color}">
+  <div id="notr-title-${novice.playerId}" class="notr-title ${novice.caught ? "notr-caught" : ""}">
+    <div class="notr-player notr-player-${novice.color}"></div>
+    <span id="notr-status-${novice.playerId}">${statusText}</span>
   </div>
+  <table class="notr-info">
+    <tr><th>${_("Move")}:</h><td id="notr-panel-${novice.playerId}-move" class="notr-panel-move">${move}</div></div>
+    ${privateHtml}
+  </table>
 </div>`,
       );
     });
@@ -417,7 +419,8 @@ export class Game {
     // Nuns
     Object.values(this.gamedatas.nuns).forEach((nun) => {
       const parentEl = this.bga.playerPanels.getElement(nun.playerId);
-      const path = nun.path ? `<span class="notr-tag notr-path-${nun.path.color}"><span class="notr-icon notr-icon-path-${nun.path.color}"></span></span><div>${nun.path.origin}▸${nun.path.destination}</div>` : _("No Path");
+      const path = nun.path ? `<span class="notr-tag notr-path-${nun.path.color}"><span class="notr-icon notr-icon-path-${nun.path.color}"></span></span> ${nun.path.origin}▸${nun.path.destination}` : "-";
+      let move = nun.move?.actionName || "-";
       let noise = "-";
       if (nun.move) {
         if (nun.move.noiseTotal) {
@@ -431,14 +434,14 @@ export class Game {
       parentEl.insertAdjacentHTML(
         "beforeend",
         `<div id="notr-panel-${nun.role}" class="notr-panel notr-panel-nun notr-player-${nun.color}">
-  <div class="notr-portrait"></div>
-  <div class="notr-title">${this.emoji(nun.role)}${_(nun.roleName)}</div>
-  <div class="notr-locations">
-    <div title="${_("Move")}"><span class="notr-label notr-icon notr-icon-move"></span><div id="notr-panel-${nun.role}-move" class="notr-panel-move">${_(nun.move?.actionName || "-")}</div></div>
-    <div title="${_("Noise")}"><span class="notr-label notr-icon notr-icon-noise"></span><div id="notr-panel-${nun.role}-noise" class="notr-panel-noise">${noise}</div></div>
-    <div id="notr-panel-${nun.role}-path" title="${_("Path")}">${path}</div>
-    <div title="${_("Current Location")}"><span class="notr-label notr-icon notr-icon-location"></span><div id="notr-panel-${nun.role}-location">${nun.location}</div></div>
+  <div class="notr-title">
+    <div class="notr-player notr-player-${nun.color}"></div>
+    ${this.emoji(nun.role)}${_(nun.roleName)}
   </div>
+  <table class="notr-info">
+    <tr><th>${_("Path")}:</th><td id="notr-panel-${nun.role}-path">${path}</td></tr>
+    <tr><th>${_("Move")}:</th><td id="notr-panel-${nun.role}-path">${move}</td></tr>
+  </table>
 </div>`,
       );
       if (nun.path) {
@@ -494,7 +497,7 @@ export class Game {
     console.log("🔔 Notify noviceAction", args);
     const el = document.getElementById(`notr-panel-${args.player_id}-move`);
     if (el != null) {
-      el.innerText = _(args.actionName);
+      el.innerText = `${_(args.actionName)} (${args.noiseText} ${_("noise")})`;
     }
   }
 
@@ -502,11 +505,12 @@ export class Game {
     console.log("🔔 Notify noviceCaught", args);
     const novice = this.getNovice(args.player_id2 || args.player_id);
     const caughtEl = document.getElementById(`notr-title-${novice.playerId}`);
+    const statusEl = document.getElementById(`notr-status-${novice.playerId}`);
     novice.caught = args.caught;
     if (novice.caught) {
       novice.hasWish = false;
-      caughtEl.innerText = _("Caught");
       caughtEl.classList.add("notr-caught");
+      statusEl.innerText = _("Caught");
       const meterEl = document.getElementById("notr-meter-caught");
       meterEl.innerText = args.caughtMeter;
       this.animate(meterEl, "notr-pulse");
@@ -520,8 +524,8 @@ export class Game {
         }
       }
     } else {
-      caughtEl.innerText = _("On The Run");
       caughtEl.classList.remove("notr-caught");
+      statusEl.innerText = _("On The Run");
     }
   }
 
@@ -531,8 +535,8 @@ export class Game {
     novice.hasKey = args.hasKey;
     const el = document.getElementById(`notr-panel-${novice.playerId}-key`);
     if (el != null) {
-      el.innerHTML = novice.hasKey ? `<span class="notr-icon notr-icon-circle-yes"></span>` : novice.keyLocation || "-";
-      this.animate(el, "notr-pulse");
+      el.innerHTML = novice.hasKey ? '<span class="notr-icon notr-icon-circle-yes"></span>' : `<span class="notr-icon notr-icon-key"></span> ${novice.keyLocation}`;
+      this.animate(el.querySelector(".notr-icon-circle-yes"), "notr-pulse");
     }
     if (novice.playerId == this.bga.players.getCurrentPlayerId()) {
       if (novice.hasKey) {
@@ -552,10 +556,6 @@ export class Game {
     const oldLocation = novice.location;
     novice.location = args.visibleLocation || args.location;
 
-    const locationEl = document.getElementById(`notr-panel-${novice.playerId}-location`);
-    if (locationEl != null) {
-      locationEl.innerText = novice.location;
-    }
     const noviceEl = document.getElementById("notr-novice-" + novice.playerId);
     if (noviceEl == null) {
       console.error(`#notr-novice-${novice.playerId} not found`);
@@ -619,14 +619,26 @@ export class Game {
     }
   }
 
+  async notif_noviceWin(args) {
+    console.log("🔔 Notify noviceWin", args);
+    this.bga.sounds.play("collect");
+    this.bga.gameui.disableNextMoveSound();
+    const novice = this.getNovice(this.bga.players.getCurrentPlayerId());
+    const el = document.getElementById(`notr-panel-${novice.playerId}-start`);
+    if (el != null) {
+      el.innerHTML = '<span class="notr-icon notr-icon-circle-yes"></span>';
+      this.animate(el.querySelector(".notr-icon-circle-yes"), "notr-pulse");
+    }
+  }
+
   async notif_noviceWish(args) {
     console.log("🔔 Notify noviceWish", args);
     const novice = this.getNovice(args.player_id);
     novice.hasWish = args.hasWish;
     const el = document.getElementById(`notr-panel-${novice.playerId}-wish`);
     if (el != null) {
-      el.innerHTML = novice.hasKey ? `<span class="notr-icon notr-icon-circle-yes"></span>` : novice.wishLocation || "-";
-      this.animate(el, "notr-pulse");
+      el.innerHTML = novice.hasWish ? '<span class="notr-icon notr-icon-circle-yes"></span>' : `<span class="notr-icon notr-icon-wish"></span> ${novice.wishLocation}`;
+      this.animate(el.querySelector(".notr-icon-circle-yes"), "notr-pulse");
     }
     if (novice.playerId == this.bga.players.getCurrentPlayerId()) {
       if (novice.hasWish) {
@@ -661,8 +673,6 @@ export class Game {
     const oldLocation = nun.location;
     nun.location = args.location;
 
-    const locationEl = document.getElementById(`notr-panel-${nun.role}-location`);
-    locationEl.innerText = nun.location;
     const nunEl = document.getElementById(`notr-nun-${nun.role}`);
     if (nunEl == null) {
       console.error(`#notr-nun-${nun.role} not found`);
@@ -699,7 +709,7 @@ export class Game {
     // Panel
     const el = document.getElementById(`notr-panel-${nun.role}-path`);
     if (el != null) {
-      el.innerHTML = `<span class="notr-tag notr-path-${nun.path.color}"><span class="notr-icon notr-icon-path-${nun.path.color}"></span></span><div>${nun.path.origin}▸${nun.path.destination}</div>`;
+      el.innerHTML = `<span class="notr-tag notr-path-${nun.path.color}"><span class="notr-icon notr-icon-path-${nun.path.color}"></span></span> ${nun.path.origin}▸${nun.path.destination}`;
       this.bga.gameui.removeTooltip(el.id);
       this.bga.gameui.addTooltipHtml(el.id, tooltipHtml);
     }
@@ -781,7 +791,25 @@ export class Game {
   ///////////////////////////////////////////////////
   //// Utility methods
 
+  confirmTimer(confirmEl, seconds) {
+    confirmEl.innerText = _("Confirm") + " (" + seconds + ")";
+    if (seconds > 0) {
+      this.confirmTimeout = setTimeout(() => {
+        this.confirmTimer(confirmEl, seconds - 1);
+      }, 1000);
+    } else {
+      confirmEl.click();
+    }
+  }
+
+  confirmTimerClear() {
+    clearTimeout(this.confirmTimeout);
+  }
+
   performActionWrapper(action, args, options) {
+    if (action == "actConfirm") {
+      this.confirmTimerClear();
+    }
     if (!args) args = {};
     args.version = this.gamedatas.version;
     return this.bga.actions.performAction(action, args, options).catch((error) => {
@@ -789,7 +817,7 @@ export class Game {
         console.warn(`🆙 New version available`);
         this.bga.dialogs.multipleChoice(_("A new version of this game is now available"), [_("Reload Required")]).then((choice) => window.location.reload());
       } else {
-        reject(error);
+        throw new Error(error);
       }
     });
   }
@@ -865,6 +893,10 @@ export class Game {
       case "abbess":
         return "⚫";
     }
+  }
+
+  noiseText(noise) {
+    return noise > 0 ? "+" + noise : noise;
   }
 
   bgaFormatText(log, args) {

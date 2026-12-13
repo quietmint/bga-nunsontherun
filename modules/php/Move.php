@@ -12,8 +12,8 @@ class Move
 	public bool $caught;
 	public bool $caughtHistory;
 	public bool $deviate;
+	public ?int $noiseAction;
 	public ?int $noiseRoll;
-	public ?int $noiseTotal;
 	/**
 	 * @var array<int>
 	 */
@@ -51,8 +51,8 @@ class Move
 		bool $caught = false,
 		bool $caughtHistory = false,
 		bool $deviate = false,
+		?int $noiseAction = null,
 		?int $noiseRoll = null,
-		?int $noiseTotal = null,
 		array $spaces = [],
 		array $tokens = [],
 		?array $undo = null,
@@ -63,8 +63,8 @@ class Move
 		$this->caught = $caught;
 		$this->caughtHistory = $caughtHistory;
 		$this->deviate = $deviate;
+		$this->noiseAction = $noiseAction;
 		$this->noiseRoll = $noiseRoll;
-		$this->noiseTotal = $noiseTotal;
 		$this->spaces = $spaces;
 		$this->start = $start;
 		$this->startRoom = $startRoom;
@@ -87,14 +87,22 @@ class Move
 			caught: $data->caught,
 			caughtHistory: $data->caughtHistory,
 			deviate: $data->deviate,
+			noiseAction: $data->noiseAction,
 			noiseRoll: $data->noiseRoll,
-			noiseTotal: $data->noiseTotal,
 			spaces: $data->spaces,
 			start: $data->start,
 			startRoom: $data->startRoom,
 			tokens: $tokens,
 			undo: $data->undo,
 		);
+	}
+
+	public function getNoiseTotal(): ?int
+	{
+		if ($this->noiseAction == null || $this->noiseRoll == null) {
+			return null;
+		}
+		return max(0, $this->noiseAction + $this->noiseRoll);
 	}
 
 	/**

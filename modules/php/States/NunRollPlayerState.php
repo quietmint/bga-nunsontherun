@@ -29,12 +29,11 @@ class NunRollPlayerState extends GameState
   {
     $nun->move->active = true;
     $nun->move->noiseRoll = \bga_rand(1, 6);
-    $nun->move->noiseTotal = $nun->move->noiseRoll;
     $game->saveNun($nun);
 
     $game->bga->notify->all('nunRoll', clienttranslate('${roleName} ${player_name} rolls ${roll} and hears noise ${noiseTotal} spaces away'), [
       'i18n' => ['roleName'],
-      'noiseTotal' => $nun->move->noiseTotal,
+      'noiseTotal' => $nun->move->noiseRoll,
       'player_id' => $nun->playerId,
       'player_name' => $nun->playerName,
       'role' => $nun->role,
@@ -48,7 +47,7 @@ class NunRollPlayerState extends GameState
     $nun = $this->game->getNunList()->getActiveNun();
     return [
       'i18n' => ['roleName'],
-      'noiseTotal' => $nun->move->noiseTotal,
+      'noiseTotal' => $nun->move->noiseRoll,
       'player_id' => $nun->playerId,
       'player_name' => $nun->playerName,
       'role' => $nun->role,
@@ -69,7 +68,7 @@ class NunRollPlayerState extends GameState
     $nun = $this->game->getNunList()->getActiveNun();
     $nun->blessing = null;
     $nun->move->blessing = Game::BLESSING_ADJUST;
-    $nun->move->noiseTotal++;
+    $nun->move->noiseRoll++;
     $this->game->saveNun($nun);
 
     $this->bga->notify->all('blessing', clienttranslate('${roleName} ${player_name} uses a blessing to hear more noise'), [

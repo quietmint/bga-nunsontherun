@@ -108,24 +108,25 @@ class NoviceMovePrivateState extends GameState
 
     $novice = $this->game->getNoviceList()->get($currentPlayerId);
     $novice->move->action = $confirmAction;
+    $novice->move->noiseAction = $args['actions'][$confirmAction]['noise'];
     $this->bga->playerStats->inc('spaces', count($novice->move->spaces), $novice->playerId);
     $this->bga->playerStats->inc($confirmAction . 'Move', 1, $novice->playerId);
     $message = null;
     if ($confirmAction == 'stand') {
-      $message = clienttranslate('You stand still at ${location1}');
+      $message = clienttranslate('You stand still at ${location1} (${noiseText} noise)');
     } else if ($confirmAction == 'sneak') {
-      $message = clienttranslate('You sneak from ${location1} to ${location2}');
+      $message = clienttranslate('You sneak from ${location1} to ${location2} (${noiseText} noise)');
     } else if ($confirmAction ==  'walk') {
-      $message = clienttranslate('You walk from ${location1} to ${location2}');
+      $message = clienttranslate('You walk from ${location1} to ${location2} (${noiseText} noise)');
     } else if ($confirmAction == 'run') {
-      $message = clienttranslate('You run from ${location1} to ${location2}');
+      $message = clienttranslate('You run from ${location1} to ${location2} (${noiseText} noise)');
     }
     $this->bga->notify->player($currentPlayerId, 'noviceAction', $message, [
-      'preserve' => ['action', 'actionName', 'player_id'],
       'action' => $novice->move->action,
       'actionName' => $novice->move->actionName,
       'location1' => $novice->move->start,
       'location2' => $novice->location,
+      'noiseText' => $novice->move->noiseAction > 0 ? "+" . $novice->move->noiseAction : $novice->move->noiseAction,
       'player_id' => $novice->playerId,
     ]);
 
@@ -159,7 +160,7 @@ class NoviceMovePrivateState extends GameState
       }
     } else {
       if ($novice->hasWish && $novice->location == $novice->startLocation) {
-        $this->bga->notify->player($currentPlayerId, 'message', clienttranslate('You return to ${startLocation} with your secret wish (caught ${caughtTimes} times)'), [
+        $this->bga->notify->player($currentPlayerId, 'noviceWin', clienttranslate('You return to ${startLocation} with your secret wish (caught ${caughtTimes} times)'), [
           'caughtTimes' => $this->bga->playerStats->get('caughtTimes', $novice->playerId),
           'startLocation' => $novice->startLocation,
         ]);
@@ -177,6 +178,7 @@ class NoviceMovePrivateState extends GameState
     $novice = $this->game->getNoviceList()->get($currentPlayerId);
     $novice->location = $novice->move->start;
     $novice->move->action = null;
+    $novice->move->noiseAction = null;
     $novice->move->spaces = [];
     $novice->move->tokens = [];
     $novice->room = $this->game->board->getRoomId($novice->location);

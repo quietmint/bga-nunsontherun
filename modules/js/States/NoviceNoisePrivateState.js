@@ -20,7 +20,11 @@ export class NoviceNoisePrivateState {
       }
 
       if (args.possible.length == 0) {
-        this.bga.statusBar.addActionButton(_("Confirm"), () => this.game.performActionWrapper("actConfirm"));
+        const confirmEl = this.bga.statusBar.addActionButton(_("Confirm"), () => this.game.performActionWrapper("actConfirm"));
+        const seconds = this.bga.userPreferences.get(101);
+        if (seconds) {
+          this.game.confirmTimer(confirmEl, seconds);
+        }
       }
 
       if (args.undo) {
@@ -30,6 +34,7 @@ export class NoviceNoisePrivateState {
   }
 
   onLeavingState(args, isCurrentPlayerActive) {
+    this.game.confirmTimerClear();
     const containerEl = document.getElementById("notr-roll");
     if (containerEl != null) {
       containerEl.remove();

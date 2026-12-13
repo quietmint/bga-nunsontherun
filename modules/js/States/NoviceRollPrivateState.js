@@ -10,7 +10,11 @@ export class NoviceRollPrivateState {
       if (args.heard) {
         this.bga.statusBar.addActionButton(_("Confirm (Noise)"), () => this.game.performActionWrapper("actConfirm"), { color: "red" });
       } else {
-        this.bga.statusBar.addActionButton(_("Confirm"), () => this.game.performActionWrapper("actConfirm"));
+        const confirmEl = this.bga.statusBar.addActionButton(_("Confirm"), () => this.game.performActionWrapper("actConfirm"));
+        const seconds = this.bga.userPreferences.get(101);
+        if (seconds) {
+          this.game.confirmTimer(confirmEl, seconds);
+        }
       }
       if (args.blessing == "adjust") {
         this.bga.statusBar.addActionButton(_("Blessing: -1"), () => this.game.performActionWrapper("actBlessingAdjust"), { color: "secondary" });
@@ -28,6 +32,7 @@ export class NoviceRollPrivateState {
   }
 
   onLeavingState(args, isCurrentPlayerActive) {
+    this.game.confirmTimerClear();
     const containerEl = document.getElementById("notr-roll");
     if (containerEl != null) {
       containerEl.remove();

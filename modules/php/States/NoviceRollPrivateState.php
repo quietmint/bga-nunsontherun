@@ -26,13 +26,11 @@ class NoviceRollPrivateState extends GameState
 
   public static function noviceRoll(Game $game, Novice $novice)
   {
-    $actions = $game->board->getNoviceActions($novice, $game->getRound());
     $novice->move->noiseRoll = \bga_rand(1, 6);
-    $novice->move->noiseTotal = max(0, $novice->move->noiseRoll + $actions[$novice->move->action]['noise']);
     $game->saveNovice($novice);
 
     $game->bga->notify->player($novice->playerId, 'noviceRoll', clienttranslate('You roll ${roll} and make noise ${noiseTotal} spaces away'), [
-      'noiseTotal' => $novice->move->noiseTotal,
+      'noiseTotal' => $novice->move->getNoiseTotal(),
       'player_id' => $novice->playerId,
       'roll' => $novice->move->noiseRoll,
     ]);
@@ -49,7 +47,7 @@ class NoviceRollPrivateState extends GameState
       'action' => $info['name'],
       'blessing' => $novice->blessing,
       'heard' => !empty($possible),
-      'noiseTotal' => $novice->move->noiseTotal,
+      'noiseTotal' => $novice->move->getNoiseTotal(),
       'possible' => $possible,
       'roll' => $novice->move->noiseRoll,
       'rollAnimate' => true,
@@ -74,7 +72,7 @@ class NoviceRollPrivateState extends GameState
     $novice = $this->game->getNoviceList()->get($currentPlayerId);
     $novice->blessing = null;
     $novice->move->blessing = Game::BLESSING_ADJUST;
-    $novice->move->noiseTotal = max(0, $novice->move->noiseTotal - 1);
+    $novice->move->noiseRoll--;
     $this->game->saveNovice($novice);
     $this->bga->notify->player($currentPlayerId, 'message', clienttranslate('You use a blessing to make less noise'));
     $this->gamestate->nextPrivateState($currentPlayerId, NoviceRollPrivateState::class);

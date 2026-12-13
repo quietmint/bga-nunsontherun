@@ -497,7 +497,7 @@ class Board
 			return [];
 		}
 
-		$distance = $novice->move->noiseTotal;
+		$distance = $novice->move->getNoiseTotal();
 		$nunMode = count($nuns) == 1;
 		if ($nunMode) {
 			$nun = $nuns->getActiveNun();
@@ -506,7 +506,7 @@ class Board
 					return [];
 				}
 			}
-			$distance = $nun->move->noiseTotal;
+			$distance = max(0, $novice->move->noiseAction + $nun->move->noiseRoll);
 		}
 
 		// Check each nun's hearing

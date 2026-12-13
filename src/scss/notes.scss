@@ -9,8 +9,70 @@
   padding: 15px;
 }
 
+.notr-portrait {
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: 130%;
+  border-radius: 5px;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  border: 3px solid black;
+  float: left;
+  height: 130px;
+  margin: -10px 5px 0 5px;
+  width: 100px;
+
+  .notr-player-blue & {
+    background-color: $color-light-blue-900;
+    background-image: url(img/novice-blue.webp);
+    border-color: $color-light-blue-400;
+  }
+
+  .notr-player-green & {
+    background-color: $color-green-900;
+    background-image: url(img/novice-green.webp);
+    border-color: $color-green-500;
+  }
+
+  .notr-player-orange & {
+    background-color: $color-orange-900;
+    background-image: url(img/novice-orange.webp);
+    border-color: $color-orange-500;
+  }
+
+  .notr-player-purple & {
+    background-color: $color-purple-900;
+    background-image: url(img/novice-purple.webp);
+    border-color: $color-purple-400;
+  }
+
+  .notr-player-red & {
+    background-color: $color-pink-900;
+    background-image: url(img/novice-red.webp);
+    border-color: $color-pink-400;
+  }
+
+  .notr-player-yellow & {
+    background-color: $color-yellow-900;
+    background-image: url(img/novice-yellow.webp);
+    border-color: $color-yellow-600;
+  }
+
+  .notr-player-black & {
+    background-color: $color-grey-900;
+    background-image: url(img/nun-black.webp);
+    border-color: black;
+  }
+
+  .notr-player-white & {
+    background-color: $color-grey-100;
+    background-image: url(img/nun-white.webp);
+    border-color: white;
+  }
+}
+
 .notr-notes {
-  align-items: center;
+  align-items: flex-start;
   clear: both;
   color: $color-grey-900;
   display: flex;
@@ -103,8 +165,24 @@
     }
 
     .notr-locations {
+      align-items: center;
+      column-gap: 15px;
+      column-rule: 1px solid;
+      display: flex;
+      flex-wrap: wrap balance;
       font-size: 80%;
+      justify-content: space-around;
       line-height: 16px;
+      row-gap: 5px;
+      text-align: center;
+
+      .log & {
+        margin: 5px 0;
+      }
+    }
+
+    .notr-label {
+      opacity: 0.5;
     }
 
     .notr-player-blue & {

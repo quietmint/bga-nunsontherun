@@ -30,18 +30,19 @@ class NoviceRecapGameState extends GameState
 			// Notify each novice's move type
 			$message = '';
 			if ($novice->move->action == 'stand') {
-				$message = clienttranslate('${player_name} stands still');
+				$message = clienttranslate('${player_name} stands still (${noiseText} noise)');
 			} else if ($novice->move->action == 'sneak') {
-				$message = clienttranslate('${player_name} sneaks');
+				$message = clienttranslate('${player_name} sneaks (${noiseText} noise)');
 			} else if ($novice->move->action == 'walk') {
-				$message = clienttranslate('${player_name} walks');
+				$message = clienttranslate('${player_name} walks (${noiseText} noise)');
 			} else if ($novice->move->action == 'run') {
-				$message = clienttranslate('${player_name} runs');
+				$message = clienttranslate('${player_name} runs (${noiseText} noise)');
 			}
 			$this->bga->notify->all('noviceAction', $message, [
-				'preserve' => ['action', 'actionName', 'player_id', 'recap'],
+				'preserve' => ['player_id', 'recap'],
 				'action' => $novice->move->action,
 				'actionName' => $novice->move->actionName,
+				'noiseText' => $novice->move->noiseAction > 0 ? "+" . $novice->move->noiseAction : $novice->move->noiseAction,
 				'player_id' => $novice->playerId,
 				'player_name' => $novice->playerName,
 				'recap' => true,
@@ -127,11 +128,11 @@ class NoviceRecapGameState extends GameState
 						'caughtTimes' => $caughtTimes,
 						'playerName' => $novice->playerName
 					];
-				} else if ($novice->move->noiseTotal != null) {
+				} else if ($novice->move->getNoiseTotal() != null) {
 					// Notify noise
 					$this->bga->notify->all('noviceRoll', clienttranslate('${player_name} rolls ${roll} and makes noise ${noiseTotal} spaces away'), [
 						'preserve' => ['player_id', 'recap'],
-						'noiseTotal' => $novice->move->noiseTotal,
+						'noiseTotal' => $novice->move->getNoiseTotal(),
 						'player_id' => $novice->playerId,
 						'player_name' => $novice->playerName,
 						'recap' => true,

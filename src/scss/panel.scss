@@ -2,70 +2,7 @@
 
 .notr-panel {
   clear: both;
-  height: 130px;
-  margin: 10px -3px -5px -3px;
-}
-
-.notr-portrait {
-  background-position: 50% 50%;
-  background-repeat: no-repeat;
-  background-size: 130%;
-  border-radius: 5px;
-  border-top-left-radius: 50%;
-  border-top-right-radius: 50%;
-  border: 3px solid black;
-  float: left;
-  height: 130px;
-  margin: -10px 5px 0 5px;
-  width: 100px;
-
-  .notr-player-blue & {
-    background-color: $color-light-blue-900;
-    background-image: url(img/novice-blue.webp);
-    border-color: $color-light-blue-400;
-  }
-
-  .notr-player-green & {
-    background-color: $color-green-900;
-    background-image: url(img/novice-green.webp);
-    border-color: $color-green-500;
-  }
-
-  .notr-player-orange & {
-    background-color: $color-orange-900;
-    background-image: url(img/novice-orange.webp);
-    border-color: $color-orange-500;
-  }
-
-  .notr-player-purple & {
-    background-color: $color-purple-900;
-    background-image: url(img/novice-purple.webp);
-    border-color: $color-purple-400;
-  }
-
-  .notr-player-red & {
-    background-color: $color-pink-900;
-    background-image: url(img/novice-red.webp);
-    border-color: $color-pink-400;
-  }
-
-  .notr-player-yellow & {
-    background-color: $color-yellow-900;
-    background-image: url(img/novice-yellow.webp);
-    border-color: $color-yellow-600;
-  }
-
-  .notr-player-black & {
-    background-color: $color-grey-900;
-    background-image: url(img/nun-black.webp);
-    border-color: black;
-  }
-
-  .notr-player-white & {
-    background-color: $color-grey-100;
-    background-image: url(img/nun-white.webp);
-    border-color: white;
-  }
+  margin: 0 -3px;
 }
 
 .notr-title {
@@ -73,31 +10,39 @@
   color: white;
   font-variant: small-caps;
   font-weight: bold;
-  margin: 10px 0;
-  padding: 5px;
-  text-align: center;
+  line-height: 30px;
+  margin: 10px 0 15px;
+  padding-left: 64px;
+  position: relative;
   transition: background 0.5s ease;
 
   &.notr-caught {
     background: $color-deep-orange-900;
   }
-}
 
-.notr-locations {
-  align-items: center;
-  column-gap: 15px;
-  column-rule: 1px solid;
-  display: flex;
-  flex-wrap: wrap balance;
-  justify-content: space-around;
-  row-gap: 5px;
-  text-align: center;
-
-  .log & {
-    margin: 5px 0;
+  .notr-player {
+    width: 48px;
+    height: 48px;
+    border-style: solid;
+    border-width: 3px;
+    position: absolute;
+    top: -10px;
+    left: 5px;
   }
 }
 
-.notr-label {
-  opacity: 0.5;
+.notr-info {
+  padding: 0 5px;
+  width: 100%;
+
+  th {
+    font-size: 14px;
+    opacity: 0.5;
+    padding: 0 5px;
+    width: 40%;
+  }
+
+  td {
+    padding: 0 5px;
+  }
 }

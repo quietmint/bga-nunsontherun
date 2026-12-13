@@ -10,15 +10,14 @@ export class NunMovePlayerState {
       const nun = this.game.getNun(args.role);
       for (const action in args.actions) {
         const info = args.actions[action];
-        const noiseText = info.noise ? _("Yes") : _("No");
+        const noiseText = info.noise ? _("listen for noise") : _("cannot listen");
         const distances = info.min == info.max ? info.min : `${info.min} - ${info.max}`;
         this.bga.statusBar.addActionButton(
           `<div class="notr-move-action">
   <div class="notr-move-icon notr-move-${action}"></div>
   <div>
-    <div>${info.name}</div>
+    <div>${info.name} (${noiseText})</div>
     <div class="notr-move-info">${_("Distance")}: ${distances}</div>
-    <div class="notr-move-info">${_("Noise")}: ${noiseText}</div>
   </div>
 </div>`,
           () => this.game.performActionWrapper("actConfirm", { confirmAction: action }),

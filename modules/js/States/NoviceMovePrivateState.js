@@ -10,15 +10,14 @@ export class NoviceMovePrivateState {
       const novice = this.game.getNovice();
       for (const action in args.actions) {
         const info = args.actions[action];
-        const noiseText = info.noise > 0 ? "+" + info.noise : info.noise;
+        const noiseText = this.game.noiseText(info.noise);
         const distances = info.min == info.max ? info.min : `${info.min} - ${info.max}`;
         this.bga.statusBar.addActionButton(
           `<div class="notr-move-action">
   <div class="notr-move-icon notr-move-${action}"></div>
   <div>
-    <div>${info.name}</div>
+    <div>${info.name} (${noiseText} ${_("noise")})</div>
     <div class="notr-move-info">${_("Distance")}: ${distances}</div>
-    <div class="notr-move-info">${_("Noise")}: ${noiseText}</div>
   </div>
 </div>`,
           () => this.game.performActionWrapper("actConfirm", { confirmAction: action }),

@@ -1,6 +1,6 @@
 {
   "100": {
-    "name": "Size",
+    "name": "Board Size",
     "values": {
       "0": {
         "name": "Automatic",
@@ -13,6 +13,20 @@
       "2": {
         "name": "Fit To Width",
         "cssPref": "notr-size-width",
+      },
+    },
+  },
+  "101": {
+    "name": "Automatic Confirm Timer",
+    "values": {
+      "5": {
+        "name": "5 Seconds",
+      },
+      "10": {
+        "name": "10 Seconds",
+      },
+      "0": {
+        "name": "Disabled",
       },
     },
   },

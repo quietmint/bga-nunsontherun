@@ -9,11 +9,7 @@
 
   .notr-move-icon {
     margin-right: 4px;
-    width: 48px;
-
-    .bgabutton:disabled & {
-      filter: grayscale(1);
-    }
+    height: 32px;
   }
 }
 
